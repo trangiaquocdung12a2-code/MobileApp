@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
-import 'screens/welcome_screen.dart';
+import 'package:material_ui/material_ui.dart';
+
 import 'screens/sign_in_screen.dart';
 
 void main() {
@@ -12,13 +12,21 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'My Mobile App',
+      title: 'DailyMeow',
       debugShowCheckedModeBanner: false,
+
+      localizationsDelegates: GlobalMaterialLocalizations.delegates,
+
+      supportedLocales: const [
+        Locale('en'),
+      ],
+
       theme: ThemeData(
         useMaterial3: true,
-        colorScheme: ColorScheme.fromSeed(
-          seedColor: const Color(0xFF4F46E5),
-          brightness: Brightness.light,
+        colorScheme: const ColorScheme.light(
+          primary: Colors.black,
+          onPrimary: Colors.white,
+          surface: Colors.white,
         ),
         inputDecorationTheme: InputDecorationTheme(
           filled: true,
@@ -29,19 +37,21 @@ class MyApp extends StatelessWidget {
           ),
           enabledBorder: OutlineInputBorder(
             borderRadius: BorderRadius.circular(12),
-            borderSide: BorderSide(color: Colors.grey.shade300),
+            borderSide: BorderSide(
+              color: Colors.grey.shade300,
+            ),
           ),
           focusedBorder: OutlineInputBorder(
             borderRadius: BorderRadius.circular(12),
-            borderSide: const BorderSide(color: Color(0xFF4F46E5), width: 1.5),
+            borderSide: const BorderSide(
+              color: Colors.black,
+              width: 1.5,
+            ),
           ),
         ),
       ),
-      initialRoute: '/welcome',
-      routes: {
-        '/welcome': (context) => const WelcomeScreen(),
-        '/sign-in': (context) => const SignInScreen(),
-      },
+
+      home: const SignInScreen(),
     );
   }
 }
